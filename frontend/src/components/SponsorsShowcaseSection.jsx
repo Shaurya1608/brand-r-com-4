@@ -79,11 +79,26 @@ export default function SponsorsShowcaseSection() {
     },
   ];
 
-  const panelSponsors = [
+  const galaAndPanelSponsors = [
     {
+      category: "Gala Dinner Sponsor",
+      name: "Crystal Crop Protection",
+      logo: "/sponsors_2026/crystal.png",
+      alt: "Crystal Inspiring Growth - Gala Dinner Sponsor",
+    },
+    {
+      category: "Panel Sponsor",
       name: "Aditya Birla (Hindalco)",
       logo: "/sponsors_2026/aditya_birla.png",
       alt: "Aditya Birla Hindalco - Panel Sponsor",
+    },
+  ];
+
+  const globalPartners = [
+    {
+      name: "BioAgTech World Congress",
+      logo: "/sponsors_2026/bioagtech.png",
+      alt: "BioAgTech World Congress - Global Partner",
     },
   ];
 
@@ -272,27 +287,29 @@ export default function SponsorsShowcaseSection() {
           </div>
         </motion.div>
 
-        {/* ── Tier 2.5: Panel Sponsor (Centered) ── */}
+        {/* ── Tier 2.5: Gala Dinner Sponsor & Panel Sponsor (2 columns centered) ── */}
         <motion.div 
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.22 }}
-          className="flex flex-col items-center mb-8 md:mb-10"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 max-w-2xl mx-auto mb-8 md:mb-10"
         >
-          <h3 className="text-sm sm:text-base md:text-[17px] font-bold text-brand-dark tracking-tight mb-2.5 text-center">
-            Panel Sponsor
-          </h3>
-          <div className="w-full max-w-xs sm:max-w-sm mx-auto">
-            <div className="h-24 sm:h-28 md:h-32 bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-md hover:border-brand-primary/50 transition-all duration-300 p-3 sm:p-4 flex items-center justify-center group hover:-translate-y-0.5">
-              <img
-                src={panelSponsors[0].logo}
-                alt={panelSponsors[0].alt}
-                className="max-h-12 sm:max-h-14 md:max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                loading="lazy"
-              />
+          {galaAndPanelSponsors.map((item, idx) => (
+            <div key={idx} className="flex flex-col items-center">
+              <h3 className="text-sm sm:text-base md:text-[17px] font-bold text-brand-dark tracking-tight mb-2.5 text-center">
+                {item.category}
+              </h3>
+              <div className="w-full h-24 sm:h-28 md:h-32 bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-md hover:border-brand-primary/50 transition-all duration-300 p-3 sm:p-4 flex items-center justify-center group hover:-translate-y-0.5">
+                <img
+                  src={item.logo}
+                  alt={item.alt}
+                  className="max-h-12 sm:max-h-14 md:max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
             </div>
-          </div>
+          ))}
         </motion.div>
 
         {/* ── Tier 3: Media Partner (4 columns) ── */}
@@ -395,6 +412,29 @@ export default function SponsorsShowcaseSection() {
                 />
               </div>
             ))}
+          </div>
+        </motion.div>
+
+        {/* ── Tier 6: Global Partner (Centered) ── */}
+        <motion.div 
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.34 }}
+          className="flex flex-col items-center mb-8 md:mb-10"
+        >
+          <h3 className="text-sm sm:text-base md:text-[17px] font-bold text-brand-dark tracking-tight mb-2.5 text-center">
+            Global Partner
+          </h3>
+          <div className="w-full max-w-xs sm:max-w-sm mx-auto">
+            <div className="w-full h-24 sm:h-28 md:h-32 bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-md hover:border-brand-primary/50 transition-all duration-300 p-4 flex items-center justify-center group hover:-translate-y-0.5">
+              <img
+                src={globalPartners[0].logo}
+                alt={globalPartners[0].alt}
+                className="max-h-12 sm:max-h-14 md:max-h-16 max-w-[90%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
           </div>
         </motion.div>
 
