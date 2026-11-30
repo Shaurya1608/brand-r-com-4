@@ -72,6 +72,19 @@ export default function SponsorsShowcaseSection() {
       logo: "/sponsors_2026/savannah.png",
       alt: "Savannah Seeds - Gold Sponsor",
     },
+    {
+      name: "UPL",
+      logo: "/sponsors_2026/upl.png",
+      alt: "UPL OpenAg - Gold Sponsor",
+    },
+  ];
+
+  const panelSponsors = [
+    {
+      name: "Aditya Birla (Hindalco)",
+      logo: "/sponsors_2026/aditya_birla.png",
+      alt: "Aditya Birla Hindalco - Panel Sponsor",
+    },
   ];
 
   const mediaPartners = [
@@ -227,7 +240,7 @@ export default function SponsorsShowcaseSection() {
           ))}
         </motion.div>
 
-        {/* ── Tier 2: Gold Sponsor (Centered line between Main Sponsors and Media Partner) ── */}
+        {/* ── Tier 2: Gold Sponsor (Centered row between Main Sponsors and Media Partner) ── */}
         <motion.div 
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -238,7 +251,7 @@ export default function SponsorsShowcaseSection() {
           <h3 className="text-sm sm:text-base md:text-[17px] font-bold text-brand-dark tracking-tight mb-2.5 text-center">
             Gold Sponsor
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 w-full max-w-2xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6 w-full max-w-4xl mx-auto">
             {goldSponsors.map((item, idx) => (
               <div 
                 key={idx}
@@ -248,14 +261,37 @@ export default function SponsorsShowcaseSection() {
                   src={item.logo}
                   alt={item.alt}
                   className={`${
-                    item.name === "Bayer"
-                      ? "max-h-12 sm:max-h-14 md:max-h-16 max-w-[80%]"
-                      : "max-h-9 sm:max-h-11 md:max-h-13 max-w-[85%]"
+                    item.name === "Savannah Seeds"
+                      ? "max-h-9 sm:max-h-11 md:max-h-13 max-w-[85%]"
+                      : "max-h-12 sm:max-h-14 md:max-h-16 max-w-[80%]"
                   } w-auto object-contain transition-transform duration-300 group-hover:scale-105`}
                   loading="lazy"
                 />
               </div>
             ))}
+          </div>
+        </motion.div>
+
+        {/* ── Tier 2.5: Panel Sponsor (Centered) ── */}
+        <motion.div 
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.22 }}
+          className="flex flex-col items-center mb-8 md:mb-10"
+        >
+          <h3 className="text-sm sm:text-base md:text-[17px] font-bold text-brand-dark tracking-tight mb-2.5 text-center">
+            Panel Sponsor
+          </h3>
+          <div className="w-full max-w-xs sm:max-w-sm mx-auto">
+            <div className="h-24 sm:h-28 md:h-32 bg-white rounded-2xl border border-gray-200/90 shadow-xs hover:shadow-md hover:border-brand-primary/50 transition-all duration-300 p-3 sm:p-4 flex items-center justify-center group hover:-translate-y-0.5">
+              <img
+                src={panelSponsors[0].logo}
+                alt={panelSponsors[0].alt}
+                className="max-h-12 sm:max-h-14 md:max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
           </div>
         </motion.div>
 
