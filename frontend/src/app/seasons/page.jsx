@@ -39,9 +39,21 @@ const seasons = [
     desc: "32+ industry speakers, 20 award winners, and 40+ top agri companies on one stage building trust-driven communication.",
     href: "/seasons/season-3",
     external: false,
-    badge: "Latest Edition Recap",
+    badge: "3rd Edition Archive",
     bgImage: "/IMG_5630.jpg",
     bgPosition: "center 25%"
+  },
+  {
+    edition: "Season 4",
+    year: "2026",
+    theme: "From Innovation to Adoption: The Next Generation of Indian Agriculture",
+    location: "Holiday Inn, Aerocity, New Delhi",
+    desc: "50+ industry speakers, 26 award honourees, 6 stage sessions and 30+ sponsors & partners turning science into adoption.",
+    href: "/seasons/season-4",
+    external: false,
+    badge: "4th Edition Recap",
+    bgImage: "/seasons/season-4/hero/hero-season-4.webp",
+    bgPosition: "center 35%"
   }
 ];
 
@@ -75,8 +87,8 @@ export default function SeasonsHubPage() {
       </section>
 
       {/* Seasons Grid */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="py-16 md:py-24 max-w-6xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {seasons.map((season, index) => (
             <motion.div
               key={index}

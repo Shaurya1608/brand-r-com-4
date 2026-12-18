@@ -50,6 +50,7 @@ export default function Navbar({ logo = "/logo/brand-r-comm-logo.png", logoClass
         { name: "Brand R.Comm Season 1", href: "/seasons/season-1" },
         { name: "Brand R.Comm Season 2", href: "/seasons/season-2" },
         { name: "Brand R.Comm Season 3", href: "/seasons/season-3" },
+        { name: "Brand R.Comm Season 4", href: "/seasons/season-4" },
       ]
     },
     { name: "Contact", href: "/#contact" },

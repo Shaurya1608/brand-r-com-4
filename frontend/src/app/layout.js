@@ -23,9 +23,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorantGaramond.variable} h-full antialiased overflow-x-hidden`}
+      className={`${inter.variable} ${cormorantGaramond.variable} h-full antialiased overflow-x-clip`}
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/seasons/season-4/hero/hero-season-4.webp"
+          fetchPriority="high"
+        />
         {/* Meta Pixel Code */}
         <script
           dangerouslySetInnerHTML={{
@@ -54,7 +60,7 @@ export default function RootLayout({ children }) {
         </noscript>
         {/* End Meta Pixel Code */}
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-[#0A0A0A] text-[#F5F2EB] overflow-x-hidden">
+      <body className="min-h-full flex flex-col font-sans bg-[#0A0A0A] text-[#F5F2EB] overflow-x-clip">
         <MetaPixel />
         {children}
       </body>
