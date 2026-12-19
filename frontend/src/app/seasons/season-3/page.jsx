@@ -3,7 +3,16 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, User, Calendar, MapPin, Star, Mic, Users, Award, Handshake, Phone, Mail, Globe, X, ChevronLeft, ChevronRight, Image as ImageIcon, FileText, Download, Play } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import ArchiveNavbar from "@/components/ArchiveNavbar";
+
+const SEASON_3_NAV_LINKS = [
+  { name: "Theme", href: "#theme", id: "theme" },
+  { name: "Sessions", href: "#agenda", id: "agenda" },
+  { name: "Speakers", href: "#speakers", id: "speakers" },
+  { name: "Awards", href: "#awards", id: "awards" },
+  { name: "Partners", href: "#partners", id: "partners" },
+  { name: "Glimpses", href: "#glimpses", id: "glimpses" },
+];
 
 const speakers = [
   { name: "Prof. RB Singh", role: "Former Chancellor, CAU Imphal", imgFile: "Sumit Gupta.jpg" },
@@ -283,7 +292,11 @@ export default function Season3Page() {
     <main className="min-h-screen bg-brand-surface text-brand-dark font-sans selection:bg-brand-primary selection:text-white overflow-x-hidden">
       
       {/* Navigation */}
-      <Navbar />
+      <ArchiveNavbar
+        navLinks={SEASON_3_NAV_LINKS}
+        reportUrl="/After_Event_Report_Final.pdf"
+        reportLabel="Season 3 Report"
+      />
 
       {/* Hero Section */}
       <section 
@@ -377,7 +390,7 @@ export default function Season3Page() {
       </section>
 
       {/* Theme Section */}
-      <section className="py-24 bg-brand-surface">
+      <section id="theme" className="py-24 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <motion.div {...fadeInUp} transition={{ duration: 0.6 }}>
@@ -455,7 +468,7 @@ export default function Season3Page() {
       </section>
 
       {/* Agenda Section */}
-      <section className="py-20 bg-white">
+      <section id="agenda" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeInUp} className="mb-12 text-center max-w-3xl mx-auto">
             <div className="text-brand-primary font-mono text-sm font-bold uppercase tracking-widest mb-3">On the day</div>
@@ -1058,11 +1071,11 @@ export default function Season3Page() {
             </div>
 
             <div className="shrink-0">
-              <Link 
-                href="/" 
+              <Link
+                href="/seasons/season-4"
                 className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-sans font-bold text-xs rounded-full shadow-sm hover:shadow transition-all duration-300 hover:scale-105 group"
               >
-                <span>Partner With Us</span>
+                <span>Explore Season 4</span>
                 <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>

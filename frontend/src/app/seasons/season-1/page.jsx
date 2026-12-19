@@ -3,7 +3,17 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, User, Calendar, MapPin, Star, Mic, Users, Award, Phone, Mail, Globe, X, ChevronLeft, ChevronRight, FileText, Download, Image as ImageIcon } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import ArchiveNavbar from "@/components/ArchiveNavbar";
+
+const SEASON_1_NAV_LINKS = [
+  { name: "Theme", href: "#theme", id: "theme" },
+  { name: "Pillars", href: "#agenda", id: "agenda" },
+  { name: "Speakers", href: "#speakers", id: "speakers" },
+  { name: "Reach", href: "#reach", id: "reach" },
+  { name: "Awards", href: "#awards", id: "awards" },
+  { name: "Glimpses", href: "#glimpses", id: "glimpses" },
+  { name: "Partners", href: "#partners", id: "partners" },
+];
 
 // ==========================================
 // SEASON 1 DATA (EDITABLE WIREFRAME TEMPLATE)
@@ -322,7 +332,13 @@ export default function Season1Page() {
     <main className="min-h-screen bg-brand-surface text-brand-dark font-sans selection:bg-brand-primary selection:text-white overflow-x-hidden">
       
       {/* Navigation */}
-      <Navbar logo="/season-1/logo/Brand R.Comm final logo (1).png" logoClassName="h-10 md:h-12 lg:h-14 -my-2 md:-my-3 w-auto object-contain" />
+      <ArchiveNavbar
+        logo="/season-1/logo/Brand R.Comm final logo (1).png"
+        logoClassName="h-9 sm:h-10 md:h-12 lg:h-14 -my-1.5 md:-my-3 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        navLinks={SEASON_1_NAV_LINKS}
+        reportUrl="/season-1/BRC 1 Reports.pptx"
+        reportLabel="Season 1 Report"
+      />
 
       {/* Hero Section */}
       <section 
@@ -416,7 +432,7 @@ export default function Season1Page() {
       </section>
 
       {/* Theme Section */}
-      <section className="py-16 md:py-24 bg-brand-surface">
+      <section id="theme" className="py-16 md:py-24 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left Column: Heading & Paragraphs */}
@@ -497,7 +513,7 @@ export default function Season1Page() {
       </section>
 
       {/* Section 4 - What The Day Held */}
-      <section className="py-16 md:py-20 bg-white">
+      <section id="agenda" className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeInUp} className="mb-12 text-center max-w-3xl mx-auto">
             <div className="text-brand-primary font-mono text-sm font-bold uppercase tracking-widest mb-3">Inaugural Pillars</div>

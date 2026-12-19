@@ -115,6 +115,7 @@ const PortraitAvatar = ({ src, alt, imageClass = "" }) => {
       src={src}
       alt={alt}
       loading="lazy"
+      fetchPriority="low"
       decoding="async"
       className={`w-full h-full transition-transform duration-500 ${
         imageClass || "object-contain object-bottom pt-1.5 group-hover:scale-105"
@@ -1132,6 +1133,7 @@ export default function Season4LandingPage() {
                   src={item.thumb}
                   alt={`Summit glimpse ${index + 1}`}
                   loading="lazy"
+                  fetchPriority="low"
                   decoding="async"
                   className={`w-full h-full object-cover ${
                     item.portrait ? "object-top" : "object-center"
@@ -1161,6 +1163,7 @@ export default function Season4LandingPage() {
                     src={item.thumb}
                     alt={`Summit glimpse ${5 + idx + 1}`}
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     className={`w-full h-full object-cover ${
                       item.portrait ? "object-top" : "object-center"

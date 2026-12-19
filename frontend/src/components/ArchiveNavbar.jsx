@@ -1,13 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { Menu, X, FileText, ChevronDown } from "lucide-react";
 import { heroMeta } from "@/data/season4Data";
 
-const SECTION_IDS = ["theme", "agenda", "speakers", "awards", "partners", "glimpses"];
+const DEFAULT_S4_NAV_LINKS = [
+  { name: "Theme", href: "#theme", id: "theme" },
+  { name: "Sessions", href: "#agenda", id: "agenda" },
+  { name: "Speakers", href: "#speakers", id: "speakers" },
+  { name: "Awards", href: "#awards", id: "awards" },
+  { name: "Partners", href: "#partners", id: "partners" },
+  { name: "Glimpses", href: "#glimpses", id: "glimpses" },
+];
 
 const PAST_EDITIONS = [
   { name: "All Seasons Hub", href: "/seasons" },
@@ -17,7 +24,14 @@ const PAST_EDITIONS = [
   { name: "Brand R.Comm Season 4 (2026)", href: "/seasons/season-4" },
 ];
 
-export default function ArchiveNavbar() {
+export default function ArchiveNavbar({
+  logo = heroMeta.navLogo,
+  logoClassName = "h-9 sm:h-10 md:h-12 lg:h-14 -my-1.5 md:-my-3 w-auto object-contain transition-transform duration-300 group-hover:scale-105",
+  navLinks = DEFAULT_S4_NAV_LINKS,
+  reportUrl = heroMeta.reportUrl,
+  reportLabel = heroMeta.reportLabel,
+  mobileReportLabel = "Report",
+}) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [mobilePastOpen, setMobilePastOpen] = useState(false);
@@ -31,14 +45,10 @@ export default function ArchiveNavbar() {
     restDelta: 0.001,
   });
 
-  const navLinks = [
-    { name: "Theme", href: "#theme", id: "theme" },
-    { name: "Sessions", href: "#agenda", id: "agenda" },
-    { name: "Speakers", href: "#speakers", id: "speakers" },
-    { name: "Awards", href: "#awards", id: "awards" },
-    { name: "Partners", href: "#partners", id: "partners" },
-    { name: "Glimpses", href: "#glimpses", id: "glimpses" },
-  ];
+  const sectionIds = useMemo(
+    () => navLinks.filter((l) => l.id).map((l) => l.id),
+    [navLinks]
+  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -50,8 +60,10 @@ export default function ArchiveNavbar() {
   }, []);
 
   useEffect(() => {
+    setActiveSection("");
+    if (sectionIds.length === 0) return;
     const observers = [];
-    SECTION_IDS.forEach((id) => {
+    sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
       const obs = new IntersectionObserver(
@@ -68,7 +80,7 @@ export default function ArchiveNavbar() {
       observers.push(obs);
     });
     return () => observers.forEach((o) => o.disconnect());
-  }, []);
+  }, [pathname, sectionIds]);
 
   const handleNavClick = (e, id) => {
     e.preventDefault();
@@ -78,6 +90,28 @@ export default function ArchiveNavbar() {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const isEditionActive = (href) => {
+    if (href === "/seasons/season-4") {
+      return pathname === "/" || pathname === "/seasons/season-4";
+    }
+    if (href === "/seasons/season-3") {
+      return pathname === "/seasons/season-3" || pathname === "/season-3";
+    }
+    return pathname === href;
+  };
+
+  const currentEditionBadge = (() => {
+    if (pathname === "/seasons/season-1") return "Season 1";
+    if (pathname === "/seasons/season-2") return "Season 2";
+    if (pathname === "/seasons/season-3" || pathname === "/season-3") return "Season 3";
+    if (pathname === "/" || pathname === "/seasons/season-4") return "Season 4";
+    if (pathname === "/seasons") return "All";
+    return null;
+  })();
+
+  const isPastMenuActive =
+    pathname?.startsWith("/seasons") || pathname === "/season-3" || pathname === "/";
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300">
@@ -96,29 +130,54 @@ export default function ArchiveNavbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex-shrink-0 group cursor-pointer">
+          <div className="lg:flex-1 flex items-center flex-shrink-0 group cursor-pointer">
             <Link href="/" className="flex items-center">
               <img
-                src={heroMeta.navLogo}
+                src={logo}
                 alt="Brand R.Comm Logo"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="h-9 sm:h-10 md:h-12 lg:h-14 -my-1.5 md:-my-3 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className={logoClassName}
               />
             </Link>
           </div>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
+          <div className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 shrink-0">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
+              const isHash = link.href.startsWith("#");
+              const isActive = isHash
+                ? activeSection === link.id
+                : pathname === link.href;
+
+              if (isHash) {
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    className={`relative text-sm whitespace-nowrap transition-colors py-2 group ${
+                      isActive
+                        ? "text-brand-primary font-bold"
+                        : "font-medium text-brand-dark/80 hover:text-brand-primary"
+                    }`}
+                  >
+                    {link.name}
+                    <span
+                      className={`absolute -bottom-1 left-0 h-0.5 bg-brand-primary transition-all duration-300 rounded-full ${
+                        isActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
+                    />
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.id)}
-                  className={`relative text-sm transition-colors py-2 group ${
+                  className={`relative text-sm whitespace-nowrap transition-colors py-2 group ${
                     isActive
                       ? "text-brand-primary font-bold"
                       : "font-medium text-brand-dark/80 hover:text-brand-primary"
@@ -130,45 +189,51 @@ export default function ArchiveNavbar() {
                       isActive ? "w-full" : "w-0 group-hover:w-full"
                     }`}
                   />
-                </a>
+                </Link>
               );
             })}
 
             {/* Past Editions Dropdown */}
             <div className="relative group">
               <div
-                className={`text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer py-2 relative group-hover:text-brand-primary ${
-                  pathname?.startsWith("/seasons")
+                className={`text-sm font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer py-2 relative group-hover:text-brand-primary ${
+                  isPastMenuActive
                     ? "text-brand-primary font-bold"
                     : "text-brand-dark/80 hover:text-brand-primary"
                 }`}
               >
                 <span>Past Editions</span>
+                {currentEditionBadge && (
+                  <span className="bg-brand-primary text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full leading-none">
+                    {currentEditionBadge}
+                  </span>
+                )}
                 <ChevronDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" />
                 <span
                   className={`absolute -bottom-1 left-0 h-0.5 bg-brand-primary transition-all duration-300 rounded-full ${
-                    pathname?.startsWith("/seasons")
-                      ? "w-full"
-                      : "w-0 group-hover:w-full"
+                    isPastMenuActive ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
               </div>
-              <div className="absolute top-full left-0 w-64 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-brand-primary/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col py-2.5 z-50 translate-y-2 group-hover:translate-y-0">
+              <div className="absolute top-full right-0 w-72 bg-white/95 backdrop-blur-xl rounded-xl shadow-xl border border-brand-primary/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 flex flex-col py-2.5 z-50 translate-y-2 group-hover:translate-y-0">
                 {PAST_EDITIONS.map((edition) => {
-                  const isEditionActive = pathname === edition.href;
+                  const active = isEditionActive(edition.href);
                   return (
                     <Link
                       key={edition.href}
                       href={edition.href}
-                      className={`px-4 py-2 text-xs font-medium transition-colors flex items-center justify-between ${
-                        isEditionActive
+                      className={`px-4 py-2 text-xs font-medium transition-colors flex items-center justify-between gap-2 ${
+                        active
                           ? "bg-brand-surface text-brand-primary font-bold"
                           : "text-brand-dark/80 hover:bg-brand-surface/70 hover:text-brand-primary"
                       }`}
                     >
                       <span>{edition.name}</span>
-                      {isEditionActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                      {active && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-brand-primary shrink-0">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                          Current
+                        </span>
                       )}
                     </Link>
                   );
@@ -177,30 +242,34 @@ export default function ArchiveNavbar() {
             </div>
           </div>
 
-          {/* After Event Report Action */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <a
-              href={heroMeta.reportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all shadow-md shadow-brand-primary/25 hover:-translate-y-0.5"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>{heroMeta.reportLabel}</span>
-            </a>
+          {/* Desktop Report CTA (always rendered to keep nav centered even when reportUrl is null) */}
+          <div className="hidden lg:flex lg:flex-1 items-center justify-end">
+            {reportUrl && (
+              <a
+                href={reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-2 rounded-lg text-xs font-bold tracking-wide transition-all shadow-md shadow-brand-primary/25 hover:-translate-y-0.5 whitespace-nowrap"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>{reportLabel}</span>
+              </a>
+            )}
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="lg:hidden flex items-center gap-2.5">
-            <a
-              href={heroMeta.reportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 bg-brand-primary hover:bg-brand-primary-hover text-white px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wide shadow-sm"
-            >
-              <FileText className="w-3 h-3" />
-              <span>Report</span>
-            </a>
+            {reportUrl && (
+              <a
+                href={reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-brand-primary hover:bg-brand-primary-hover text-white px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-wide shadow-sm"
+              >
+                <FileText className="w-3 h-3" />
+                <span>{mobileReportLabel}</span>
+              </a>
+            )}
             <button
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Menu"
@@ -223,12 +292,36 @@ export default function ArchiveNavbar() {
             className="lg:hidden absolute top-full left-0 w-full bg-brand-surface/95 backdrop-blur-md border-b border-brand-dark/10 py-5 px-5 flex flex-col space-y-3 shadow-xl max-h-[82vh] overflow-y-auto"
           >
             {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
+              const isHash = link.href.startsWith("#");
+              const isActive = isHash
+                ? activeSection === link.id
+                : pathname === link.href;
+
+              if (isHash) {
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.id)}
+                    className={`flex items-center justify-between text-base font-serif border-b border-brand-dark/5 pb-2 transition-colors ${
+                      isActive
+                        ? "text-brand-primary font-bold"
+                        : "text-brand-dark/90 hover:text-brand-primary"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-brand-primary" />
+                    )}
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.id)}
+                  onClick={() => setIsOpen(false)}
                   className={`flex items-center justify-between text-base font-serif border-b border-brand-dark/5 pb-2 transition-colors ${
                     isActive
                       ? "text-brand-primary font-bold"
@@ -239,7 +332,7 @@ export default function ArchiveNavbar() {
                   {isActive && (
                     <span className="w-2 h-2 rounded-full bg-brand-primary" />
                   )}
-                </a>
+                </Link>
               );
             })}
 
@@ -250,7 +343,14 @@ export default function ArchiveNavbar() {
                 onClick={() => setMobilePastOpen((prev) => !prev)}
                 className="w-full flex items-center justify-between text-base font-serif text-brand-dark/90 hover:text-brand-primary cursor-pointer"
               >
-                <span>Past Editions</span>
+                <span className="flex items-center gap-2">
+                  <span>Past Editions</span>
+                  {currentEditionBadge && (
+                    <span className="bg-brand-primary text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full leading-none">
+                      {currentEditionBadge}
+                    </span>
+                  )}
+                </span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-200 ${
                     mobilePastOpen ? "rotate-180" : ""
@@ -259,34 +359,44 @@ export default function ArchiveNavbar() {
               </button>
               {mobilePastOpen && (
                 <div className="mt-2 pl-3 flex flex-col space-y-1.5 border-l-2 border-brand-primary/25">
-                  {PAST_EDITIONS.map((edition) => (
-                    <Link
-                      key={edition.href}
-                      href={edition.href}
-                      onClick={() => setIsOpen(false)}
-                      className={`py-1 text-sm transition-colors ${
-                        pathname === edition.href
-                          ? "text-brand-primary font-bold"
-                          : "text-brand-dark/75 hover:text-brand-primary"
-                      }`}
-                    >
-                      {edition.name}
-                    </Link>
-                  ))}
+                  {PAST_EDITIONS.map((edition) => {
+                    const active = isEditionActive(edition.href);
+                    return (
+                      <Link
+                        key={edition.href}
+                        href={edition.href}
+                        onClick={() => setIsOpen(false)}
+                        className={`py-1 text-sm flex items-center justify-between transition-colors ${
+                          active
+                            ? "text-brand-primary font-bold"
+                            : "text-brand-dark/75 hover:text-brand-primary"
+                        }`}
+                      >
+                        <span>{edition.name}</span>
+                        {active && (
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-brand-primary">
+                            Current
+                          </span>
+                        )}
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
-            <a
-              href={heroMeta.reportUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-3 rounded-xl text-sm font-bold tracking-wide transition-colors shadow-md"
-            >
-              <FileText className="w-4 h-4" />
-              <span>{heroMeta.reportLabel}</span>
-            </a>
+            {reportUrl && (
+              <a
+                href={reportUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
+                className="mt-1 inline-flex items-center justify-center gap-2 bg-brand-primary hover:bg-brand-primary-hover text-white px-5 py-3 rounded-xl text-sm font-bold tracking-wide transition-colors shadow-md"
+              >
+                <FileText className="w-4 h-4" />
+                <span>{reportLabel}</span>
+              </a>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

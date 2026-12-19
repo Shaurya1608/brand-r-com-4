@@ -3,7 +3,17 @@ import React, { useState, useEffect, useRef } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, User, Calendar, MapPin, Star, Mic, Users, Award, Handshake, Phone, Mail, Globe, X, ChevronLeft, ChevronRight, Image as ImageIcon, FileText, Download } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import ArchiveNavbar from "@/components/ArchiveNavbar";
+
+const SEASON_2_NAV_LINKS = [
+  { name: "Theme", href: "#theme", id: "theme" },
+  { name: "Sessions", href: "#agenda", id: "agenda" },
+  { name: "Speakers", href: "#speakers", id: "speakers" },
+  { name: "Reach", href: "#reach", id: "reach" },
+  { name: "Awards", href: "#awards", id: "awards" },
+  { name: "Glimpses", href: "#glimpses", id: "glimpses" },
+  { name: "Partners", href: "#partners", id: "partners" },
+];
 
 // ==========================================
 // SEASON 2 DATA PLACEHOLDERS (EASILY EDITABLE)
@@ -314,7 +324,12 @@ export default function Season2Page() {
     <main className="min-h-screen bg-brand-surface text-brand-dark font-sans selection:bg-brand-primary selection:text-white overflow-x-hidden">
       
       {/* Navigation */}
-      <Navbar logo="/season-2/logo/Brand R.comm 2nd edition logo.png" logoClassName="h-7 sm:h-8 md:h-9 my-0" />
+      <ArchiveNavbar
+        logo="/season-2/logo/Brand R.comm 2nd edition logo.png"
+        logoClassName="h-7 sm:h-8 md:h-9 my-0 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        navLinks={SEASON_2_NAV_LINKS}
+        reportUrl={null}
+      />
 
       {/* Hero Section */}
       <section 
@@ -401,7 +416,7 @@ export default function Season2Page() {
       </section>
 
       {/* Theme Section */}
-      <section className="py-16 md:py-24 bg-brand-surface">
+      <section id="theme" className="py-16 md:py-24 bg-brand-surface">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left Column: Heading & Paragraphs */}
@@ -484,7 +499,7 @@ export default function Season2Page() {
       </section>
 
       {/* Section 4 — What The Day Held */}
-      <section className="py-20 bg-white">
+      <section id="agenda" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeInUp} className="mb-12 text-center max-w-3xl mx-auto">
             <div className="text-brand-primary font-mono text-sm font-bold uppercase tracking-widest mb-3">What The Day Held</div>

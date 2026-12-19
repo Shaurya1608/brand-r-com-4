@@ -2,9 +2,8 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { ArrowRight, Calendar, MapPin, Award, Layers } from "lucide-react";
+import ArchiveNavbar from "@/components/ArchiveNavbar";
+import { ArrowRight, Calendar, MapPin, Award, Layers, Mail, Phone, Globe } from "lucide-react";
 
 const seasons = [
   {
@@ -66,7 +65,11 @@ const fadeInUp = {
 export default function SeasonsHubPage() {
   return (
     <main className="min-h-screen bg-brand-surface text-brand-dark font-sans selection:bg-brand-primary selection:text-white">
-      <Navbar />
+      <ArchiveNavbar
+        navLinks={[{ name: "Season 4 (2026)", href: "/" }]}
+        reportUrl="/seasons/season-4/docs/BRC-2026-After-Event-Report.pdf"
+        reportLabel="2026 Report"
+      />
 
       {/* Hero Header */}
       <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-gradient-to-b from-brand-primary/10 via-brand-surface to-brand-surface border-b border-brand-primary/10 text-center">
@@ -159,7 +162,76 @@ export default function SeasonsHubPage() {
         </div>
       </section>
 
-      <Footer />
+      {/* Compact Archive Footer */}
+      <footer className="bg-brand-surface text-brand-dark pt-10 pb-8 border-t border-brand-primary/15 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col items-center">
+          <div className="flex flex-wrap items-center justify-center gap-3 pb-7 border-b border-brand-primary/10 w-full">
+            {seasons.map((s) => (
+              <Link
+                key={s.href}
+                href={s.href}
+                className="px-4 py-1.5 rounded-full bg-white border border-brand-primary/20 text-xs font-semibold text-brand-dark hover:border-brand-primary hover:text-brand-primary transition-colors"
+              >
+                {s.edition} ({s.year})
+              </Link>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-b border-brand-primary/10 w-full text-center">
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div className="text-brand-primary font-mono text-[9px] font-bold uppercase tracking-widest">
+                Organizer
+              </div>
+              <h3 className="font-serif font-bold text-base text-brand-dark">
+                Snail Integral
+              </h3>
+              <p className="text-xs text-brand-dark/70 leading-relaxed">
+                Unit 1107 &amp; 1108, 11th Floor, Iconic Tower, Corenthum Complex
+                <br />
+                A-41, Sector 62, Noida - 201301 (UP) India
+              </p>
+            </div>
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div className="text-brand-primary font-mono text-[9px] font-bold uppercase tracking-widest">
+                Contact &amp; Inquiries
+              </div>
+              <a
+                href="tel:+918750807676"
+                className="hover:text-brand-primary transition-colors inline-flex items-center gap-1.5 text-xs font-medium text-brand-dark/80"
+              >
+                <Phone size={13} className="text-brand-primary" />
+                <span>+91 87508 07676</span>
+              </a>
+              <a
+                href="mailto:info@snailintegral.com"
+                className="hover:text-brand-primary transition-colors inline-flex items-center gap-1.5 text-xs font-medium text-brand-dark/80"
+              >
+                <Mail size={13} className="text-brand-primary" />
+                <span>info@snailintegral.com</span>
+              </a>
+            </div>
+            <div className="space-y-1.5 flex flex-col items-center">
+              <div className="text-brand-primary font-mono text-[9px] font-bold uppercase tracking-widest">
+                Official Website
+              </div>
+              <a
+                href="https://www.snailintegral.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-primary-hover transition-colors border-b border-brand-primary/30 pb-0.5"
+              >
+                <Globe size={13} />
+                <span>www.snailintegral.com</span>
+                <ArrowRight size={13} />
+              </a>
+            </div>
+          </div>
+
+          <div className="pt-6 text-[9px] md:text-[10px] font-mono tracking-wider text-brand-dark/50 uppercase">
+            © 2026 SNAIL INTEGRAL PVT. LTD. — ALL RIGHTS RESERVED
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

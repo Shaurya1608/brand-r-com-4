@@ -216,24 +216,6 @@ export const speakerGroups = [
         image: "/seasons/season-4/speakers/Mr_Mrinmoy_Choudhury.webp?v=2",
       },
       {
-        name: "Mr. Debabrata Sarkar",
-        designation: "President APAC",
-        company: "AlgaEnergy",
-        image: "/seasons/season-4/speakers/Mr_Debabrata_Sarkar.webp?v=2",
-      },
-      {
-        name: "Dr. John Peter",
-        designation: "CMD",
-        company: "Varsha Bioscience and Technology Pvt. Ltd.",
-        image: "/seasons/season-4/speakers/Dr_John_Peter.webp?v=2",
-      },
-      {
-        name: "Mr. Srinivasa Kumar Karavadi",
-        designation: "Partner",
-        company: "INERA",
-        image: "/seasons/season-4/speakers/Mr_Srinivasa_Kumar_Karavadi.webp?v=2",
-      },
-      {
         name: "CAS Naidu",
         designation: "National Business Head (B2C)",
         company: "INERA",
@@ -298,10 +280,10 @@ export const speakerGroups = [
     groupTitle: "Panel 03: Biological Solutions & Regulatory Frameworks",
     speakers: [
       {
-        name: "Mr. Vipin Saini (Moderator)",
-        designation: "CEO",
-        company: "BASAI",
-        image: "/seasons/season-4/speakers/Mr_Vipin_Saini.webp?v=2",
+        name: "Dr. KRK Reddy (Moderator)",
+        designation: "Founder & Managing Director",
+        company: "Sri BioAesthetics Pvt. Ltd.",
+        image: "/seasons/season-4/speakers/Dr_KRK_Reddy.webp?v=2",
       },
       {
         name: "Dr. Abhijit A. Pujari",
@@ -338,12 +320,6 @@ export const speakerGroups = [
         designation: "VP, Sustainability Governance",
         company: "Yara International ASA",
         image: "/seasons/season-4/speakers/Mr_Bernhard_Stormyr.webp?v=2",
-      },
-      {
-        name: "Mr. Gijs Manneveld",
-        designation: "Managing Director",
-        company: "EpiLogic GmbH, Germany",
-        image: "/seasons/season-4/speakers/Mr_Gijs_Manneveld.webp?v=2",
       },
     ],
   },
